@@ -1,0 +1,47 @@
+<header class="w-full bg-white h-55.5 md:h-31">
+  @if(!isMobilyLayout()){
+  <div class="max-w-360 mx-auto h-55.5 md:h-31 flex items-center">
+    <h1 class="mt-2 font-bold text-primary-dark-500 text-2xl">MORENT</h1>
+
+    <input type="text"
+      class="ml-16 w-123 mr-4 h-11 rounded-[70px] px-5.5 border-[rgba(195,212,233,0.4)] border text-secondary-light-400 text-[14px] font-semibold"
+      placeholder="seach something here">
+
+    <div class="ml-auto flex items-center gap-5">
+      <div class="w-11 h-11 rounded-full border border-[rgba(195,212,233,0.4)] flex items-center justify-center">
+        <svg class="w-6 h-6 text-secondary-light-400" viewBox="0 0 24 24">
+          <use href="/svgs/heart.svg#heart"></use>
+        </svg>
+      </div>
+      <div class="w-11 h-11 rounded-full border border-[rgba(195,212,233,0.4)] flex items-center justify-center">
+        <svg class="w-6 h-6 text-secondary-light-400" viewBox="0 0 24 24">
+          <use href="/svgs/notification.svg"></use>
+        </svg>
+      </div>
+      <div class="w-11 h-11 rounded-full border border-[rgba(195,212,233,0.4)] flex items-center justify-center">
+        <svg class="w-6 h-6 text-secondary-light-400" viewBox="0 0 24 24">
+          <use href="/svgs/setting.svg"></use>
+        </svg>
+      </div>
+      <div class="w-11 h-11 rounded-full border border-[rgba(195,212,233,0.4)] bg-primary-dark-500"></div>
+    </div>
+  </div>
+  }@else {
+  <div class="w-full px-6 py-8.5 flex flex-col gap-6">
+    <div class="w-full flex items-center justify-between">
+      <div class="burger w-6 h-6 bg-amber-400"></div>
+      <div class="prifle w-7 h-7 rounded-full bg-red-700"></div>
+    </div>
+
+    <h1 class="mt-2 font-bold text-primary-dark-500 text-2xl">MORENT</h1>
+
+    <div class="bottom flex items-center gap-4">
+      <input type="text"
+        class="w-full h-12 rounded-[70px] px-5.5 border-[rgba(195,212,233,0.4)] border text-secondary-light-400 text-[14px] font-semibold"
+        placeholder="seach something here">
+      <div class="settings w-12 h-12 border rounded-[10px] border-[rgba(195,212,233,0.4)]"></div>
+    </div>
+  </div>
+
+  }
+</header>
