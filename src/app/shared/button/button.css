@@ -1,0 +1,21 @@
+button{
+  border:none;
+  border-radius: 4px;
+  padding: 5px 16px;
+}
+
+.primary-btn{
+  background-color: var(--color-primary-dark-500);
+  color: #fff;
+}
+
+.secondary-btn {
+  background-color: transparent;
+  border: 1px solid var(--color-secondary-light-300);
+  color: var(--color-secondary-light-400);
+
+  &:hover {
+    border-color: var(--color-secondary-light-400);
+    color: var(--color-secondary-dark-500);
+  }
+}

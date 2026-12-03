@@ -1,3 +1,71 @@
 /* You can add global styles to this file, and also import other style files */
 
 @import 'tailwindcss';
+
+@theme{
+  --color-primary-dark-900: #0A196F;
+  --color-primary-dark-800: #102587;
+  --color-primary-dark-700: #1A37A7;
+  --color-primary-dark-600: #264BC8;
+  --color-primary-dark-500: #3563E9;
+
+  --color-primary-light-400: #658DF1;
+  --color-primary-light-300: #85A8F8;
+  --color-primary-light-200: #AEC8FC;
+  --color-primary-light-100: #D6E4FD;
+
+  --color-success-dark-900: #3B6506;
+  --color-success-dark-800: #4C7A0B;
+  --color-success-dark-700: #659711;
+  --color-success-dark-600: #7FB519;
+  --color-success-dark-600: #9CD323;
+
+  --color-success-light-400: #BCE455;
+  --color-success-light-300: #D3F178;
+  --color-success-light-200: #E8FAA6;
+  --color-success-light-100: #F5FCD2;
+
+  --color-error-dark-900: #7A0619;
+  --color-error-dark-800: #930B16;
+  --color-error-dark-700: #B71112;
+  --color-error-dark-600: #DB2719;
+  --color-error-dark-500: #FF4423;
+
+  --color-error-light-400: #FF7F59;
+  --color-error-light-300: #FFA37A;
+  --color-error-light-200: #FFC8A6;
+  --color-error-light-100: #FFE7D3;
+
+  --color-warning-dark-900: #7A4D0B;
+  --color-warning-dark-800: #936312;
+  --color-warning-dark-700: #B7821D;
+  --color-warning-dark-600: #DBA32A;
+  --color-warning-dark-500: #FFC73A;
+
+  --color-warning-light-400: #FFD96B;
+  --color-warning-light-300: #FFE488;
+  --color-warning-light-200: #FFEFB0;
+  --color-warning-light-100: #FFF8D7;
+
+  --color-information-dark-900: #102E7A;
+  --color-information-dark-800: #1A4393;
+  --color-information-dark-700: #2A60B7;
+  --color-information-dark-600: #3D81DB;
+  --color-information-dark-500: #54A6FF;
+
+  --color-information-light-400: #7EC2FF;
+  --color-information-light-300: #98D3FF;
+  --color-information-light-200: #BAE5FF;
+  --color-information-light-100: #DCF3FF;
+
+  --color-secondary-dark-900: #040815;
+  --color-secondary-dark-800: #080C19;
+  --color-secondary-dark-700: #0D121F;
+  --color-secondary-dark-600: #131825;
+  --color-secondary-dark-500: #1A202C;
+
+  --color-secondary-light-400: #596780;
+  --color-secondary-light-300: #90A3BF;
+  --color-secondary-light-200: #C3D4E9;
+  --color-secondary-light-100: #E0E9F4;
+}
