@@ -1,0 +1,34 @@
+@reference '../../../../styles.css';
+
+/* Figma "Logo": 32px bold primary on desktop, 24px on mobile */
+.logo {
+  @apply rounded text-2xl leading-7 font-bold tracking-[-0.03em] text-primary-dark-500 uppercase outline-none focus-visible:ring-2 focus-visible:ring-primary-light-300 md:text-[32px] md:leading-11;
+}
+
+/* Figma "Search": 492x44 pill on desktop, 48px rounded box on mobile */
+.search {
+  @apply flex h-12 min-w-0 flex-1 items-center gap-4 rounded-[10px] border border-secondary-light-200/40 px-6 transition-colors focus-within:border-primary-light-300 md:h-11 md:rounded-[70px] md:px-5;
+}
+
+.filter-icon,
+.filter-button {
+  @apply shrink-0 items-center justify-center text-secondary-light-400 outline-none hover:text-primary-dark-500 focus-visible:ring-2 focus-visible:ring-primary-light-300;
+}
+
+.filter-icon {
+  @apply rounded;
+}
+
+/* Figma mobile "Filter": 48x48 bordered square */
+.filter-button {
+  @apply size-12 rounded-[10px] border border-secondary-light-200/40;
+}
+
+/* Figma "Like / Notification / Settings": 44px circles with a light border */
+.icon-button {
+  @apply flex size-11 items-center justify-center rounded-full border border-secondary-light-200/40 text-secondary-light-400 transition-colors outline-none hover:text-primary-dark-500 focus-visible:ring-2 focus-visible:ring-primary-light-300;
+}
+
+.avatar {
+  @apply shrink-0 items-center justify-center overflow-hidden rounded-full bg-primary-light-100 text-primary-dark-500 outline-none focus-visible:ring-2 focus-visible:ring-primary-light-300 focus-visible:ring-offset-2;
+}
