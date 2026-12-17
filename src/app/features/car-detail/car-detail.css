@@ -1,0 +1,40 @@
+@reference '../../../styles.css';
+
+/* Figma "View 1/2/3": 148x124, the active one gets a 2px primary stroke with 8px inset */
+.thumb {
+  @apply relative h-16 rounded-[10px] outline-none focus-visible:ring-2 focus-visible:ring-primary-light-300 focus-visible:ring-offset-2 md:h-31;
+}
+
+.thumb-inner {
+  @apply absolute inset-0 overflow-hidden rounded-[10px] transition-[inset];
+}
+
+.thumb-active {
+  @apply ring-2 ring-primary-dark-500;
+}
+
+.thumb-active .thumb-inner {
+  @apply inset-1 rounded-lg md:inset-2;
+}
+
+/* Figma "Button Rental" on the detail card: 140x56, bold 16px */
+.rent-now ::ng-deep button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 116px;
+  height: 44px;
+  padding: 0 20px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+@media (width >= 48rem) {
+  .rent-now ::ng-deep button {
+    width: 140px;
+    height: 56px;
+    font-size: 16px;
+  }
+}

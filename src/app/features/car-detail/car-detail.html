@@ -1,0 +1,286 @@
+<div class="car-detail py-8">
+  <div class="mx-auto flex w-full flex-col gap-8 px-6 md:max-w-360 md:px-15">
+    @if (loading()) {
+      <!-- placeholders in the same boxes as the loaded page -->
+      <div class="grid gap-8 lg:grid-cols-2" aria-busy="true">
+        <span class="sr-only" role="status">Loading car details…</span>
+        <div class="flex flex-col gap-6">
+          <app-skeleton class="h-58 rounded-[10px] md:h-90" />
+          <div class="grid grid-cols-3 gap-4 md:gap-6">
+            @for (thumb of [0, 1, 2]; track thumb) {
+              <app-skeleton class="h-16 rounded-[10px] md:h-31" />
+            }
+          </div>
+        </div>
+
+        <div class="flex flex-col rounded-[10px] bg-white p-4 md:p-6">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex flex-col gap-2">
+              <app-skeleton class="h-7 w-48 md:h-10 md:w-64" />
+              <app-skeleton class="h-5 w-40" />
+            </div>
+            <app-skeleton class="size-6 rounded-full" />
+          </div>
+          <div class="mt-8 flex flex-col gap-3">
+            <app-skeleton class="h-4 w-full md:h-6" />
+            <app-skeleton class="h-4 w-full md:h-6" />
+            <app-skeleton class="h-4 w-2/3 md:h-6" />
+          </div>
+          <div class="mt-8 grid grid-cols-2 gap-x-6 gap-y-4 md:gap-x-11">
+            @for (spec of [0, 1, 2, 3]; track spec) {
+              <app-skeleton class="h-4 md:h-6" />
+            }
+          </div>
+          <div class="mt-8 flex items-center justify-between gap-4 md:mt-auto md:pt-12">
+            <app-skeleton class="h-7 w-28 md:h-9 md:w-36" />
+            <app-skeleton class="h-11 w-29 rounded md:h-14 md:w-35" />
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-6 rounded-[10px] bg-white p-4 md:p-6" aria-hidden="true">
+        <app-skeleton class="h-7 w-32" />
+        @for (review of [0, 1]; track review) {
+          <div class="flex gap-3 md:gap-4">
+            <app-skeleton class="size-11 shrink-0 rounded-full md:size-14" />
+            <div class="flex flex-1 flex-col gap-3">
+              <app-skeleton class="h-5 w-40" />
+              <app-skeleton class="h-4 w-full" />
+              <app-skeleton class="h-4 w-3/4" />
+            </div>
+          </div>
+        }
+      </div>
+
+      <app-card-list [cardData]="[]" [loading]="true" />
+    } @else if (car(); as car) {
+      <!-- gallery + details -->
+      <div class="grid gap-8 lg:grid-cols-2">
+        <section class="flex flex-col gap-6" aria-label="Photos">
+          <div class="relative h-58 overflow-hidden rounded-[10px] bg-primary-dark-500 md:h-90">
+            @if (activeView() === 0) {
+              <img
+                class="pointer-events-none object-cover"
+                ngSrc="/images/detail/hero-pattern.svg"
+                priority
+                fill
+                alt=""
+              />
+              <div class="relative flex flex-col gap-4 p-4 text-white md:p-6">
+                <h1
+                  class="max-w-93 text-base leading-normal font-semibold tracking-[-0.03em] md:text-[32px]"
+                >
+                  {{ heroTitle() }}
+                </h1>
+                <p
+                  class="max-w-71 text-xs leading-normal font-medium tracking-[-0.02em] md:text-base"
+                >
+                  Safety and comfort while driving a futuristic and elegant
+                  {{ car.type === 'Sport' ? 'sports car' : car.type }}
+                </p>
+              </div>
+              @if (car.image) {
+                <div class="absolute bottom-6 left-1/2 h-20 w-64 -translate-x-1/2 md:h-30 md:w-95">
+                  <img class="object-cover" [ngSrc]="car.image" fill priority [alt]="car.name" />
+                </div>
+              }
+            } @else {
+              <img
+                class="object-cover"
+                [ngSrc]="gallery()[activeView() - 1]"
+                fill
+                [alt]="car.name + ' photo ' + (activeView() + 1)"
+              />
+            }
+          </div>
+
+          @if (gallery().length) {
+            <div class="grid grid-cols-3 gap-4 md:gap-6" role="group" aria-label="Choose photo">
+              <button
+                type="button"
+                class="thumb"
+                [class.thumb-active]="activeView() === 0"
+                [attr.aria-pressed]="activeView() === 0"
+                aria-label="Show main view"
+                (click)="activeView.set(0)"
+              >
+                <span class="thumb-inner bg-primary-dark-500">
+                  <img class="object-cover" ngSrc="/images/detail/hero-pattern.svg" fill alt="" />
+                  @if (car.image) {
+                    <span class="absolute top-1/2 left-1/2 h-6 w-3/4 -translate-1/2 md:h-9 md:w-29">
+                      <img class="object-cover" [ngSrc]="car.image" fill alt="" />
+                    </span>
+                  }
+                </span>
+              </button>
+              @for (photo of gallery(); track photo; let i = $index) {
+                <button
+                  type="button"
+                  class="thumb"
+                  [class.thumb-active]="activeView() === i + 1"
+                  [attr.aria-pressed]="activeView() === i + 1"
+                  [attr.aria-label]="'Show photo ' + (i + 2)"
+                  (click)="activeView.set(i + 1)"
+                >
+                  <span class="thumb-inner">
+                    <img class="object-cover" [ngSrc]="photo" fill alt="" />
+                  </span>
+                </button>
+              }
+            </div>
+          }
+        </section>
+
+        <section
+          class="info relative flex flex-col rounded-[10px] bg-white p-4 md:p-6"
+          aria-labelledby="car-name"
+        >
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex flex-col gap-2">
+              <h2
+                id="car-name"
+                class="text-xl font-bold tracking-[-0.03em] text-secondary-dark-500 md:text-[32px] md:leading-10"
+              >
+                {{ car.name }}
+              </h2>
+              <div class="flex items-center gap-2">
+                <app-rating [value]="car.rating ?? 0" [size]="20" />
+                <span
+                  class="text-xs font-medium tracking-[0.02em] text-secondary-light-400 md:text-sm"
+                >
+                  {{ car.reviewCount ?? 0 }} {{ car.reviewCount === 1 ? 'Reviewer' : 'Reviewers' }}
+                </span>
+              </div>
+            </div>
+            <button
+              type="button"
+              class="shrink-0"
+              [attr.aria-pressed]="isFavorite()"
+              [attr.aria-label]="isFavorite() ? 'Remove from favorites' : 'Add to favorites'"
+              (click)="isFavorite.update((v) => !v)"
+            >
+              <svg
+                class="size-6 transition-colors"
+                [class]="
+                  isFavorite()
+                    ? 'stroke-0 text-error-dark-500'
+                    : 'stroke-secondary-light-300 stroke-[1.5] text-transparent hover:stroke-0 hover:text-error-dark-500'
+                "
+                viewBox="0 0 24 24"
+              >
+                <use href="/svgs/heart.svg#heart"></use>
+              </svg>
+            </button>
+          </div>
+
+          <p
+            class="mt-8 text-xs leading-6 tracking-[-0.02em] text-secondary-light-400 md:text-xl md:leading-10"
+          >
+            {{ description() }}
+          </p>
+
+          <dl class="mt-8 grid grid-cols-2 gap-x-6 gap-y-4 md:gap-x-11">
+            @for (spec of specs(); track spec.label) {
+              <div
+                class="flex items-center justify-between gap-4 text-xs tracking-[-0.02em] md:text-xl"
+              >
+                <dt class="text-secondary-light-300">{{ spec.label }}</dt>
+                <dd class="text-right font-semibold text-secondary-light-400">{{ spec.value }}</dd>
+              </div>
+            }
+          </dl>
+
+          <div class="mt-8 flex items-center justify-between gap-4 md:mt-auto md:pt-12">
+            <div class="flex flex-col gap-1 font-bold">
+              <p class="text-secondary-dark-500">
+                <span class="text-xl md:text-[28px]">${{ car.price | number: '1.2-2' }}/</span>
+                <span class="text-xs text-secondary-light-300 md:text-base"> days</span>
+              </p>
+              @if (car.originalPrice) {
+                <p class="text-xs text-secondary-light-300 line-through md:text-base">
+                  <span class="sr-only">Was </span>${{ car.originalPrice | number: '1.2-2' }}
+                </p>
+              }
+            </div>
+            <app-button class="rent-now" label="Rent Now" buttonType="primary" />
+          </div>
+        </section>
+      </div>
+
+      <!-- reviews: the backend gives a count and an average, but no review list yet -->
+      <section class="rounded-[10px] bg-white p-4 md:p-6" aria-labelledby="reviews-title">
+        <h2
+          id="reviews-title"
+          class="flex items-center gap-3 text-xl font-semibold tracking-[-0.02em] text-secondary-dark-500"
+        >
+          Reviews
+          <span
+            class="flex h-7 min-w-11 items-center justify-center rounded px-3 text-sm font-bold text-white bg-primary-dark-500"
+          >
+            {{ car.reviewCount ?? 0 }}
+          </span>
+        </h2>
+        <p class="mt-4 text-sm tracking-[-0.02em] text-secondary-light-400 md:text-base">
+          @if (car.reviewCount && car.rating !== undefined) {
+            Rated {{ car.rating | number: '1.0-1' }} out of 5 by {{ car.reviewCount }}
+            {{ car.reviewCount === 1 ? 'reviewer' : 'reviewers' }}.
+          } @else {
+            No reviews yet. Be the first to rent the {{ car.name }} and share how it went.
+          }
+        </p>
+      </section>
+
+      <!-- more cars -->
+      @if (listLoading() || recentCars().length) {
+        <section class="flex flex-col gap-5" aria-labelledby="recent-title">
+          <div class="flex items-center justify-between px-5">
+            <h2 id="recent-title" class="text-base font-semibold text-secondary-light-300">
+              Recent Car
+            </h2>
+            <a
+              routerLink="/home"
+              class="text-base font-semibold text-primary-dark-500 hover:underline"
+              >View All</a
+            >
+          </div>
+          <app-card-list [cardData]="recentCars()" [loading]="listLoading()" />
+        </section>
+      }
+
+      @if (listLoading() || recommendedCars().length) {
+        <section class="flex flex-col gap-5" aria-labelledby="recommended-title">
+          <div class="flex items-center justify-between px-5">
+            <h2 id="recommended-title" class="text-base font-semibold text-secondary-light-300">
+              Recomendation Car
+            </h2>
+            <a
+              routerLink="/home"
+              class="text-base font-semibold text-primary-dark-500 hover:underline"
+              >View All</a
+            >
+          </div>
+          <app-card-list [cardData]="recommendedCars()" [loading]="listLoading()" />
+        </section>
+      }
+    } @else if (failed()) {
+      <app-load-error
+        title="Couldn't load this car"
+        message="The server did not answer. Check your connection and try again."
+        (retry)="reload()"
+      />
+    } @else {
+      <section
+        class="flex flex-col items-center gap-4 rounded-[10px] bg-white px-6 py-16 text-center"
+      >
+        <h1 class="text-2xl font-bold text-secondary-dark-500">Car not found</h1>
+        <p class="text-secondary-light-400">We couldn't find a car with the id "{{ id() }}".</p>
+        <a
+          routerLink="/home"
+          class="rounded bg-primary-dark-500 px-5 py-2.5 font-semibold text-white hover:bg-primary-dark-600"
+        >
+          Back to all cars
+        </a>
+      </section>
+    }
+  </div>
+</div>
