@@ -1,0 +1,101 @@
+<div class="flex flex-col gap-10 lg:gap-14">
+  <fieldset>
+    <legend class="group-title">Type</legend>
+    <ul class="option-list">
+      @for (option of types(); track option.value) {
+        <li>
+          <label class="option">
+            <input
+              type="checkbox"
+              class="peer sr-only"
+              [checked]="selectedTypes().includes(option.value)"
+              (change)="toggleType(option.value)"
+            />
+            <span class="box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M7.5 12.5l3 3 6-6.5"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+            <span>
+              {{ option.label }}
+              @if (option.count !== undefined) {
+                <span class="count">({{ option.count }})</span>
+              }
+            </span>
+          </label>
+        </li>
+      }
+    </ul>
+  </fieldset>
+
+  <fieldset>
+    <legend class="group-title">Capacity</legend>
+    <ul class="option-list">
+      @for (option of capacities(); track option.value) {
+        <li>
+          <label class="option">
+            <input
+              type="checkbox"
+              class="peer sr-only"
+              [checked]="selectedCapacities().includes(option.value)"
+              (change)="toggleCapacity(option.value)"
+            />
+            <span class="box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M7.5 12.5l3 3 6-6.5"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+            <span>
+              {{ option.label }}
+              @if (option.count !== undefined) {
+                <span class="count">({{ option.count }})</span>
+              }
+            </span>
+          </label>
+        </li>
+      }
+    </ul>
+  </fieldset>
+
+  @if (priceMax() !== null) {
+    <div>
+      <label class="group-title block" [for]="uid + '-price'">Price</label>
+      <input
+        class="range mt-7"
+        type="range"
+        step="1"
+        [id]="uid + '-price'"
+        [min]="priceMin()"
+        [max]="priceMax()"
+        [value]="maxPrice()"
+        [style.--fill]="pricePercent() + '%'"
+        [attr.aria-valuetext]="'Up to $' + maxPrice() + ' per day'"
+        (input)="setMaxPrice($event)"
+      />
+      <p
+        class="mt-3 text-base font-semibold tracking-[-0.02em] text-secondary-light-400 md:text-xl"
+      >
+        Max. ${{ maxPrice() | number: '1.2-2' }}
+      </p>
+    </div>
+  } @else {
+    <div class="flex flex-col gap-7" aria-busy="true">
+      <p class="group-title">Price</p>
+      <span class="sr-only" role="status">Loading prices…</span>
+      <app-skeleton class="h-3 w-full rounded-full" />
+      <app-skeleton class="h-6 w-28" />
+    </div>
+  }
+</div>
