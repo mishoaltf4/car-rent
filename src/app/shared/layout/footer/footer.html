@@ -1,37 +1,39 @@
-<footer class="pt-20 pb-15">
-  <div class="flex flex-col max-md:gap-12 max-md:px-6 md:flex-row md:max-w-360 md:w-full md:mx-auto">
-    <div class="left flex flex-col gap-4">
-      <p class="mt-2 font-bold text-primary-dark-500 text-2xl">MORENT</p>
-      <p class="md:w-73 w-full font-semibold text-secondary-light-300 text-[16px]">Our vision is to provide convenience and help increase your sales business.</p>
+<footer class="bg-white">
+  <div class="mx-auto w-full px-6 pt-12 pb-12 md:max-w-360 md:px-15 md:pt-20 md:pb-15">
+    <div class="flex flex-col gap-12 md:flex-row md:justify-between">
+      <div class="flex flex-col gap-4">
+        <p class="logo">MORENT</p>
+        <p class="w-54 text-xs leading-6 font-medium text-secondary-light-400 md:w-73 md:text-base">
+          Our vision is to provide convenience and help increase your sales business.
+        </p>
+      </div>
+
+      <nav class="link-grid" aria-label="Footer">
+        @for (column of columns; track column.title) {
+          <div [class]="column.title === 'Socials' ? 'max-md:col-start-2 max-md:row-start-1' : ''">
+            <h2
+              class="mb-4 text-xl leading-[150%] font-semibold tracking-[-0.02em] text-secondary-dark-500 md:mb-6"
+            >
+              {{ column.title }}
+            </h2>
+            <ul class="flex flex-col gap-5 md:gap-6">
+              @for (link of column.links; track link) {
+                <li>
+                  <a href="#" class="footer-link">{{ link }}</a>
+                </li>
+              }
+            </ul>
+          </div>
+        }
+      </nav>
     </div>
 
-    <div class="navigation md:ml-auto">
-      <nav class="grid grid-cols-2 justify-between max-md:gap-y-12 md:grid-cols-3 md:gap-x-15">
-        <ul class="flex flex-col gap-4">
-          <li class="font-semibold text-xl text-secondary-dark-500 pb-2">About</li>
-
-          <li class="text-[16px] text-secondary-light-400">How it works</li>
-          <li class="text-[16px] text-secondary-light-400">How it works</li>
-          <li class="text-[16px] text-secondary-light-400">How it works</li>
-          <li class="text-[16px] text-secondary-light-400">How it works</li>
-        </ul>
-        <ul class="flex flex-col gap-4">
-          <li class="font-semibold text-xl text-secondary-dark-500 pb-2">About</li>
-
-          <li class="text-[16px] text-secondary-light-400">How it works</li>
-          <li class="text-[16px] text-secondary-light-400">How it works</li>
-          <li class="text-[16px] text-secondary-light-400">How it works</li>
-          <li class="text-[16px] text-secondary-light-400">How it works</li>
-        </ul>
-        <ul class="flex flex-col gap-4">
-          <li class="font-semibold text-xl text-secondary-dark-500 pb-2">About</li>
-
-          <li class="text-[16px] text-secondary-light-400">How it works</li>
-          <li class="text-[16px] text-secondary-light-400">How it works</li>
-          <li class="text-[16px] text-secondary-light-400">How it works</li>
-          <li class="text-[16px] text-secondary-light-400">How it works</li>
-        </ul>
-      </nav>
+    <div class="bottom-row">
+      <p class="max-md:order-last">©2022 MORENT. All rights reserved</p>
+      <ul class="flex justify-between gap-15">
+        <li><a href="#" class="footer-link footer-link-strong">Privacy &amp; Policy</a></li>
+        <li><a href="#" class="footer-link footer-link-strong">Terms &amp; Condition</a></li>
+      </ul>
     </div>
   </div>
 </footer>

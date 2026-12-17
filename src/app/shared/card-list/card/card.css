@@ -1,0 +1,41 @@
+/* Figma "Button Rental": 100x36 / 12px on mobile, 116x44 / 16px from md up */
+:host ::ng-deep app-button button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100px;
+  height: 36px;
+  padding: 0 16px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+@media (width >= 48rem) {
+  :host ::ng-deep app-button button {
+    width: 116px;
+    height: 44px;
+    padding: 0 20px;
+    font-size: 16px;
+  }
+}
+
+/* The name link stretches over the whole card, so clicking anywhere opens the detail page.
+   The favorite button sits above it (z-20) and keeps its own click. */
+.card-link {
+  outline: none;
+}
+
+.card-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  border-radius: 10px;
+}
+
+.card-link:focus-visible::after {
+  outline: 2px solid var(--color-primary-dark-500);
+  outline-offset: 2px;
+}
