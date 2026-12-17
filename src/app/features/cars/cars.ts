@@ -9,7 +9,7 @@ import { LoadError } from '../../shared/load-error/load-error';
 import { ICarData } from '../../shared/models/car';
 import { ICarCardsQuery } from '../../shared/models/car-api';
 import { fromCard } from '../../shared/services/car-mapper';
-import { CarTypesApi } from '../../shared/services/car-types-api';
+import { CarTypesApi } from './car-types-api';
 import { CarsApi } from '../../shared/services/cars-api';
 import { Skeleton } from '../../shared/skeleton/skeleton';
 

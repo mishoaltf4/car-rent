@@ -54,6 +54,10 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 ## Services
 
 - Design services around a single responsibility
+- Place a service by who uses it:
+  - A service that only handles logic for one component goes inside that component's folder, next to it (e.g. `features/cars/cars-filters.ts` for `features/cars/cars.ts`).
+  - A service shared by several components goes in `src/app/shared/services/`.
+  - When a component-only service gains a second user, move it to `src/app/shared/services/`.
 - Use the `providedIn: 'root'` option for singleton services
 - Prefer the `@Service` decorator over `@Injectable({providedIn: 'root'})` for new singleton services (Angular v22+)
 - Use the `inject()` function instead of constructor injection
