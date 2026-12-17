@@ -1,0 +1,20 @@
+<div
+  class="card-list gap-8"
+  [class]="
+    isOverflowed()
+      ? 'flex items-center overflow-x-auto max-md:gap-5'
+      : 'grid grid-cols-1 @min-[640px]:grid-cols-2 @min-[960px]:grid-cols-3 @min-[1260px]:grid-cols-4'
+  "
+  [attr.aria-busy]="loading()"
+>
+  @if (loading()) {
+    <span class="sr-only" role="status">Loading cars…</span>
+    @for (slot of skeletonSlots(); track slot) {
+      <app-card-skeleton [orientation]="isOverflowed() ? 'vertical' : 'responsive'" />
+    }
+  } @else {
+    @for (car of cardData() | slice: 0 : maxShowedItems(); track car.id) {
+      <app-card [data]="car" [orientation]="isOverflowed() ? 'vertical' : 'responsive'" />
+    }
+  }
+</div>
