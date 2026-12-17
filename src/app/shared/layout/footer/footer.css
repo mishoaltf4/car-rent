@@ -1,0 +1,27 @@
+@reference '../../../../styles.css';
+
+.logo {
+  @apply text-2xl leading-7 font-bold tracking-[-0.03em] text-primary-dark-500 uppercase md:text-[32px] md:leading-11;
+}
+
+/* Mobile: About + Socials side by side, Community under About. Desktop: three 152px columns, 60px apart. */
+.link-grid {
+  @apply grid grid-cols-2 gap-x-6 gap-y-12 md:flex md:gap-15;
+}
+
+.link-grid > div {
+  @apply md:w-38;
+}
+
+.footer-link {
+  @apply rounded text-base font-medium tracking-[-0.02em] text-secondary-light-400 transition-colors outline-none hover:text-primary-dark-500 focus-visible:ring-2 focus-visible:ring-primary-light-300;
+}
+
+.footer-link-strong {
+  @apply text-xs font-semibold text-secondary-dark-500 md:text-base;
+}
+
+/* Figma: 1320px divider, then copyright left / policy links right (stacked on mobile) */
+.bottom-row {
+  @apply mt-12 flex flex-col gap-8 border-t border-secondary-light-200/40 pt-8 text-xs font-semibold tracking-[-0.02em] text-secondary-dark-500 md:mt-15 md:flex-row md:items-center md:justify-between md:pt-9 md:text-base;
+}
