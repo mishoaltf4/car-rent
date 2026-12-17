@@ -1,0 +1,83 @@
+@reference '../../../styles.css';
+
+/* ---------- field (Figma "Locations / Date / Time") ---------- */
+.field-trigger {
+  @apply flex w-full flex-col items-start gap-2 rounded-md text-left outline-none focus-visible:ring-2 focus-visible:ring-primary-light-300 focus-visible:ring-offset-4;
+}
+
+.field-label {
+  @apply text-base leading-5 font-bold tracking-[-0.02em] text-secondary-dark-500;
+}
+
+/* Figma: 12px regular on mobile, 12px medium from md up */
+.field-value {
+  @apply flex w-full min-w-0 items-center gap-1 text-xs leading-4 tracking-[-0.01em] text-secondary-light-300 transition-colors md:gap-2 md:leading-5 md:font-medium md:tracking-[-0.02em];
+}
+
+.field-trigger:hover .field-value {
+  @apply text-secondary-light-400;
+}
+
+.field-trigger .field-value-open {
+  @apply text-primary-dark-500;
+}
+
+.field-arrow {
+  @apply size-3 shrink-0 transition-transform md:size-3.5;
+}
+
+.divider {
+  @apply w-px self-stretch bg-secondary-light-200/40;
+}
+
+/* ---------- dropdown panel ---------- */
+/* Mobile: spans the whole Pick-Up / Drop-Off card. md+: anchored under its field. */
+.popover {
+  @apply absolute inset-x-0 top-full z-30 mt-2 rounded-[10px] border border-secondary-light-200/40 bg-white p-3 shadow-[0_16px_40px_-8px] shadow-secondary-dark-500/15 md:inset-x-auto md:mt-4;
+  animation: popover-in 120ms ease-out;
+}
+
+.popover-start {
+  @apply md:left-0;
+}
+
+.popover-end {
+  @apply md:right-0 md:left-auto;
+}
+
+@keyframes popover-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.option {
+  @apply flex items-center rounded-md px-3 py-2.5 text-sm font-medium tracking-[-0.02em] text-secondary-dark-500 transition-colors hover:bg-secondary-light-100/60 focus-visible:bg-secondary-light-100/60 focus-visible:outline-none;
+}
+
+.option-selected {
+  @apply bg-primary-light-100 font-semibold text-primary-dark-500 hover:bg-primary-light-100;
+}
+
+/* ---------- calendar ---------- */
+.month-nav {
+  @apply flex size-8 items-center justify-center rounded-md transition-colors hover:bg-secondary-light-100/60 disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent;
+}
+
+.day {
+  @apply mx-auto flex size-9 items-center justify-center rounded-md text-sm font-medium text-secondary-dark-500 transition-colors hover:bg-secondary-light-100/60 disabled:cursor-not-allowed disabled:text-secondary-light-200 disabled:hover:bg-transparent;
+}
+
+.day-today {
+  @apply font-bold text-primary-dark-500 ring-1 ring-primary-light-200 ring-inset;
+}
+
+.day-selected {
+  @apply bg-primary-dark-500 font-semibold text-white ring-0 hover:bg-primary-dark-600;
+}
+
+/* ---------- swap (Figma "Switch") ---------- */
+.swap {
+  @apply z-10 -my-[46px] flex size-15 shrink-0 items-center justify-center self-center rounded-[10px] bg-primary-dark-500 shadow-[0_18px_40px_-4px] shadow-primary-dark-800/28 transition-colors hover:bg-primary-dark-600 @min-[1000px]:my-0;
+}

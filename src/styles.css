@@ -2,7 +2,7 @@
 
 @import 'tailwindcss';
 
-@theme{
+@theme {
   --color-primary-dark-900: #0A196F;
   --color-primary-dark-800: #102587;
   --color-primary-dark-700: #1A37A7;
@@ -68,4 +68,8 @@
   --color-secondary-light-300: #90A3BF;
   --color-secondary-light-200: #C3D4E9;
   --color-secondary-light-100: #E0E9F4;
+}
+
+button {
+  cursor: pointer;
 }
