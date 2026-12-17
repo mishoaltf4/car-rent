@@ -1,0 +1,24 @@
+@reference '../../../styles.css';
+
+/* Figma "Nav Bar Side" content (360px, 32px padding), as a card only as tall as its filters.
+   Desktop: sticks 32px under the sticky header (125px) and scrolls on its own if taller than the space left. */
+.sidebar {
+  @apply bg-white px-6 py-8 max-lg:mx-6 max-lg:mt-4 max-lg:rounded-[10px] lg:sticky lg:top-[157px] lg:my-8 lg:ml-8 lg:max-h-[calc(100dvh-189px)] lg:w-90 lg:shrink-0 lg:self-start lg:overflow-y-auto lg:rounded-[10px] lg:p-8;
+}
+
+.sidebar-collapsed {
+  @apply max-lg:hidden;
+}
+
+.filters-toggle {
+  @apply flex items-center gap-2 rounded-[10px] border border-secondary-light-200/60 bg-white px-4 py-2.5 text-sm font-semibold text-secondary-light-400 hover:border-secondary-light-300;
+}
+
+/* Figma "Show more car": 156x44 */
+.show-more ::ng-deep button {
+  height: 44px;
+  padding: 0 20px;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}

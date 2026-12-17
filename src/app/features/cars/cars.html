@@ -1,0 +1,126 @@
+<div class="cars mx-auto w-full md:max-w-360">
+  <!-- mobile: the sidebar folds away behind this button -->
+  <div class="px-6 pt-8 lg:hidden">
+    <button
+      type="button"
+      class="filters-toggle"
+      aria-controls="cars-sidebar"
+      [attr.aria-expanded]="filtersOpen()"
+      (click)="filtersOpen.update((open) => !open)"
+    >
+      <svg class="size-5" viewBox="0 0 24 24" aria-hidden="true">
+        <use href="/svgs/setting.svg"></use>
+      </svg>
+      {{ filtersOpen() ? 'Hide filters' : 'Filters' }}
+    </button>
+  </div>
+
+  <div class="lg:flex">
+    <aside
+      id="cars-sidebar"
+      class="sidebar"
+      [class.sidebar-collapsed]="!filtersOpen()"
+      aria-label="Filter cars"
+    >
+      @if (optionsLoading()) {
+        <!-- same rhythm as app-category-filters: two checklists and the price slider -->
+        <div class="flex flex-col gap-10 lg:gap-14" aria-busy="true">
+          <span class="sr-only" role="status">Loading filters…</span>
+          @for (group of [5, 3]; track $index) {
+            <div class="flex flex-col gap-7">
+              <app-skeleton class="h-3 w-16" />
+              @for (row of skeletonRows(group); track row) {
+                <div class="flex items-center gap-2">
+                  <app-skeleton class="size-6 rounded" />
+                  <app-skeleton class="h-5 w-28" />
+                </div>
+              }
+            </div>
+          }
+          <div class="flex flex-col gap-7">
+            <app-skeleton class="h-3 w-12" />
+            <app-skeleton class="h-3 w-full rounded-full" />
+            <app-skeleton class="h-6 w-28" />
+          </div>
+        </div>
+      } @else {
+        @if (typesFailed()) {
+          <p class="mb-6 text-sm text-secondary-light-400" role="alert">
+            Car types could not be loaded.
+            <button
+              type="button"
+              class="font-semibold text-primary-dark-500 underline-offset-2 hover:underline"
+              (click)="reloadTypes()"
+            >
+              Try again
+            </button>
+          </p>
+        }
+        <app-category-filters
+          [types]="typeOptions()"
+          [capacities]="capacityOptions"
+          [priceMin]="priceBounds()?.min ?? 0"
+          [priceMax]="priceBounds()?.max ?? null"
+          [(selectedTypes)]="selectedTypes"
+          [(selectedCapacities)]="selectedCapacities"
+          [maxPrice]="maxPrice()"
+          (maxPriceChange)="onMaxPrice($event)"
+        />
+      }
+    </aside>
+
+    <div class="flex min-w-0 flex-1 flex-col gap-8 px-6 py-8 lg:px-8">
+      <app-filters />
+
+      <h1 class="sr-only">All cars</h1>
+
+      @if (failed()) {
+        <app-load-error (retry)="reload()" />
+      } @else if (firstLoad() || visible().length) {
+        <app-card-list
+          class="transition-opacity"
+          [class.opacity-50]="refreshing()"
+          [attr.aria-busy]="refreshing()"
+          [cardData]="visible()"
+          [loading]="firstLoad()"
+          [skeletonCount]="pageSize"
+        />
+      } @else {
+        <section
+          class="flex flex-col items-center gap-4 rounded-[10px] bg-white px-6 py-16 text-center"
+        >
+          <h2 class="text-xl font-bold text-secondary-dark-500">No cars match these filters</h2>
+          <p class="text-secondary-light-400">
+            Try another type or capacity, or raise the price limit.
+          </p>
+          <app-button label="Reset filters" buttonType="secondary" (click)="resetFilters()" />
+        </section>
+      }
+
+      <!-- Figma "Show More": button centred, total count on the right -->
+      <div
+        class="relative mt-8 flex min-h-11 flex-col items-center gap-4 md:mt-16 md:flex-row md:justify-center"
+      >
+        @if (hasMore()) {
+          <app-button
+            class="show-more"
+            label="Show more car"
+            buttonType="primary"
+            (click)="showMore()"
+          />
+        }
+        @if (firstLoad()) {
+          <app-skeleton class="h-11 w-39 rounded" />
+          <app-skeleton class="h-5 w-12 md:absolute md:right-0" />
+        } @else {
+          <p
+            class="text-sm font-bold text-secondary-light-300 md:absolute md:right-0"
+            aria-live="polite"
+          >
+            {{ total() }} Car
+          </p>
+        }
+      </div>
+    </div>
+  </div>
+</div>
